@@ -1,0 +1,114 @@
+seed: 0
+device: null
+data:
+  root: data/cipher
+  train_cipher: null
+  train_plain: null
+  validation_cipher: null
+  validation_plain: null
+  test_cipher: null
+  test_plain: null
+  id_key: id
+  cipher_text_key: ciphertext
+  plain_text_key: text
+training:
+  checkpoint_directory: models/cipher
+  prediction_directory: outputs/cipher/transformer
+  upload_repo: null
+inference:
+  use_huggingface: true
+  max_vram_gb: 10
+  output_directory: outputs/cipher/transformer
+  batch_size: 64
+  token_budget: 16384
+  split_filename: '{split}_decrypt.jsonl'
+  huggingface:
+    transformer:
+      repo_id: karma-skz/anlp-a3-transformer
+      filename: positional_v3/checkpoint.pt
+      revision: a5fa0784e90093a904aef3f1a2acd7b9709a35af
+metrics:
+  alignment: position
+  precision_recall_f1_unit: character
+  averaging: macro
+  levenshtein_aggregation: mean
+  flops_convention: forward_multiply_add_2
+tracking:
+  enabled: false
+  mode: online
+  entity: null
+  wandb_project: cipher-decryption
+  log_directory: logs/cipher/transformer
+  results_directory: outputs/cipher/results
+runtime:
+  max_training_seconds: 39600
+  checkpoint_every_steps: 100
+  require_data_fingerprints: true
+model: transformer
+transformer:
+  implementation: zip_prefix_v1
+  d_model: 256
+  num_layers: 8
+  num_heads: 4
+  d_ff: 683
+  dropout: 0.0
+  attention_backend: sdpa
+  cache_capacity: 256
+  checkpoint_blocks: true
+  compile_blocks: true
+  tokenization:
+    unit: character
+    sequence_format: position_aligned
+    special_tokens:
+      pad: 0
+      unk: 1
+      bos: 2
+      eos: 3
+    chunking_policy: all_positions_with_overlap
+    chunk_size: 512
+    context_overlap: 64
+    alignment_noise_symbols: '!''+,-./:;<=>?[]_{}'
+    input_policy: raw_ciphertext_learned_blank
+  training:
+    seed: 0
+    optimizer: AdamW
+    optimizer_betas:
+    - 0.9
+    - 0.95
+    weight_decay: 0.1
+    weight_decay_policy: matrix_except_embeddings
+    exclude_marked_weight_decay: true
+    learning_rate: 0.001
+    gradient_clip: 1.0
+    scheduler: warmup_cosine_to_0.1x
+    warmup:
+      minimum_steps: 1
+      maximum_steps: 40
+      fraction_of_total_steps: 0.02
+    minimum_learning_rate_multiplier: 0.1
+    batch_size: 64
+    token_budget: 8192
+    max_source_tokens: null
+    max_target_tokens: null
+    max_steps: null
+    epochs: 1
+    validation_every_steps: 1000
+    first_validation_step: 10
+    validation_probe_examples: 16
+    validation_probe_selection: length_stratified
+    logging_steps: 10
+    num_workers: 0
+    prefetch_factor: 4
+    selection_metric: validation_loss
+    selection_mode: min
+    early_stopping:
+      enabled: true
+      interval: validation
+      patience: 5
+      minimum_steps: 2000
+      min_delta: 0.001
+    mixed_precision:
+      enabled_on_cuda: true
+      dtype: float16
+      gradient_scaler: true
+  task: positional_tagger_v3

@@ -1,0 +1,30 @@
+[project]
+name = "cipher-decryption"
+version = "0.1.0"
+description = "Transformer, Mamba, DeltaNet and a hybrid on a cipher"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "torch>=2.6,<3",
+    "numpy>=1.26,<3",
+    "pyyaml>=6,<7",
+    "huggingface-hub>=0.27,<2",
+    "wandb>=0.19,<1",
+    "rapidfuzz>=3.14,<4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9,<10",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

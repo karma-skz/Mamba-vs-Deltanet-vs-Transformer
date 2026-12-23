@@ -1,0 +1,123 @@
+{
+  "model": "mamba",
+  "parameters": 6162176,
+  "best_validation_loss": 2.502250367518618,
+  "best_epoch": 1,
+  "optimizer_steps": 23560,
+  "peak_training_vram_bytes": 2305624576,
+  "training_stop_reason": "time_budget",
+  "training_time_limit_seconds": 22912.690533717472,
+  "huggingface": {
+    "repo_id": "karma-skz/anlp-a3-mamba",
+    "filename": "positional_v3/checkpoint.pt",
+    "revision": "e3e894895fd30f8977b5a9e76eaf11f9e9836f0e"
+  },
+  "data_fingerprints": {
+    "train": "6a4a477aea2465e23cff2ba1128d40249032c221798becefe101aeca0046f80a",
+    "validation": "f058e1e7351395ee62324288828d52d7ab9e307dfdd045c39008b5d379489cc3",
+    "test": "de8b03df5c08a1c7a258c522a3aee87a5a2020aec5227384451c8dba42e3d809"
+  },
+  "schedule_total_steps": 23631,
+  "max_optimizer_steps": null,
+  "flops": {
+    "flops": 212770816,
+    "flops_counted": 196026368,
+    "flops_sequence_mixing_analytic": 16744448,
+    "flops_mamba_scan_analytic": 16744448,
+    "flops_delta_rule_analytic": 0,
+    "sequence_mixing_calls": {
+      "mamba": 14,
+      "deltanet": 0
+    },
+    "counting_convention": "forward_multiply_add_2",
+    "input_shapes": {
+      "source": [
+        1,
+        16
+      ],
+      "positions": [
+        1,
+        16
+      ],
+      "target_output": [
+        1,
+        16
+      ]
+    },
+    "coverage": "flops_counted is torch.utils.flop_counter.FlopCounterMode over one forward pass (matrix multiplications, convolutions and fused attention, multiply-add as 2 FLOPs). The analytic addition covers the Mamba selective scan at 9*d_inner*d_state+2*d_inner per token. For DeltaNet at length <=64, it adds 4*heads*d_k*d_v per token for the state read and update expressed as elementwise products and reductions; the output einsum is already counted. For longer chunkwise DeltaNet, its matrix products are already counted, so no recurrent-equivalent term is added. Other elementwise, normalization, softmax and embedding costs are excluded. This is forward-pass FLOPs for the stated input, not training or generation FLOPs."
+  },
+  "flops_reference": {
+    "validation_id": "validation:000000000",
+    "batch_size": 1,
+    "mode": "single_chunk_forward",
+    "includes_context_overlap": true
+  },
+  "epoch_validation": "position_aligned_loss",
+  "final_evaluation": "raw_ciphertext_learned_blank",
+  "training_chunks": 1512321,
+  "chunk_size": 512,
+  "context_overlap": 64,
+  "validation_incomplete_ids": [],
+  "character_coverage": {
+    "validation": {
+      "source_unknown_characters": 0,
+      "source_unknown_symbols": [],
+      "source_characters": 1179228,
+      "source_unknown_rate": 0.0,
+      "target_unknown_characters": 0,
+      "target_unknown_symbols": [],
+      "target_characters": 1041723,
+      "target_unknown_rate": 0.0
+    },
+    "test": {
+      "source_unknown_characters": 0,
+      "source_unknown_symbols": [],
+      "source_characters": 1327685,
+      "source_unknown_rate": 0.0,
+      "target_unknown_characters": 0,
+      "target_unknown_symbols": [],
+      "target_characters": 1171834,
+      "target_unknown_rate": 0.0
+    }
+  },
+  "validation": {
+    "character_accuracy": 0.46937989238964173,
+    "word_accuracy": 0.31014859905695036,
+    "levenshtein_distance": 743.2922810060711,
+    "total_levenshtein_distance": 857016,
+    "normalized_levenshtein_distance": 0.5284267760086405,
+    "exact_match": 0.22289679098005205,
+    "character_accuracy_pooled": 0.1771401802590516,
+    "word_accuracy_pooled": 0.007054295501616845,
+    "alignment_identity_character": 0.17777008117569967,
+    "alignment_identity_word": 0.008340951929480016,
+    "precision": 0.8079032226632977,
+    "recall": 0.04630709446393423,
+    "f1": 0.029275500471879892,
+    "completion_rate": 1.0,
+    "incomplete_examples": 0,
+    "inference_seconds": 25.23769017867744,
+    "peak_vram_bytes": 3256983040
+  },
+  "test_incomplete_ids": [],
+  "test": {
+    "character_accuracy": 0.4614843710982658,
+    "word_accuracy": 0.3030317163862771,
+    "levenshtein_distance": 731.3163884673748,
+    "total_levenshtein_distance": 963875,
+    "normalized_levenshtein_distance": 0.5364450699256474,
+    "exact_match": 0.21927162367223066,
+    "character_accuracy_pooled": 0.17726828202629383,
+    "word_accuracy_pooled": 0.007259728588570195,
+    "alignment_identity_character": 0.17794438976629784,
+    "alignment_identity_word": 0.008464662794142012,
+    "precision": 0.7948569526781666,
+    "recall": 0.04655246276327886,
+    "f1": 0.0297538316571225,
+    "completion_rate": 1.0,
+    "incomplete_examples": 0,
+    "inference_seconds": 28.30960614979267,
+    "peak_vram_bytes": 3517125120
+  },
+  "total_seconds": 22777.577327267267
+}
